@@ -1,6 +1,7 @@
 
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from django.db import transaction
 from .models import User, Organization, Donation, Request
 
 
@@ -43,6 +44,7 @@ class UserRegistrationForm(UserCreationForm):
 
         return cleaned_data
 
+    @transaction.atomic
     def save(self, commit=True):
         user = super().save(commit=False)
         user.email = self.cleaned_data["email"]
