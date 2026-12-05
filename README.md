@@ -1,106 +1,108 @@
 # DonationMatch
 
-DonationMatch is a Django web application that connects donors and organizations by matching available donation items with community organizations that need them.
+**Give What You Have. Match What They Need.**
 
-**Tagline:** Give What You Have. Match What They Need.
+DonationMatch is a web-based donation platform that connects donors with organizations that need donations. It allows donors to share available items and organizations to post requests for needed items.
 
-## Project Development Versions
+## Project Information
 
-### PD1 – Account Feature
+- **Project Name:** DonationMatch
+- **Student:** Nicole Sheen P. Aldaya
+- **Course:** BS Information Technology
+- **Year Level:** Third Year
+- **Section:** G7
+- **School:** Cebu Institute of Technology–University
+- **Development Framework:** Django
 
-The first development phase focused on user account management and authentication.
+## Project Links
 
-- User registration and login.
-- Donor and Organization account roles.
-- Registration form validation.
-- Unique username and email validation.
-- Secure password handling using Django password hashing.
-- User logout functionality.
-- Role-based dashboard access.
-- User profile management.
+- **Live Application:** https://donationmatch-aldaya-nicolesheen-g7.onrender.com/login/
+- **GitHub Repository:** https://github.com/nicolealdaya/DonationMatch-Aldaya-NicoleSheen-G7
 
-### PD2 – Core Feature Vertical Slice
+## Project Overview
 
-The second development phase focused on the main donation and request management features.
+DonationMatch aims to make donation coordination easier by providing a platform where donors can post available items and organizations can request items they need.
 
-- Donors can create, view, edit, and delete donation posts.
-- Organizations can create, view, edit, and delete donation requests.
-- Users can manage their own posts through the My Posts page.
-- Users can explore available donations and requests.
-- Search and category filtering.
-- Donation and request matching based on categories.
-- Unified dashboard for donors and organizations.
-- Donation and request statistics.
+The system has two user roles:
 
-### PD3 – Hardening of Core Features
+- **Donor:** Can create, view, edit, and manage donation posts.
+- **Organization:** Can create, view, edit, and manage donation requests.
 
-The third development phase focused on improving the reliability, security, validation, and error handling of existing features.
+Users can also explore available donations and requests and view possible matches based on item categories.
 
-- Server-side form validation.
-- Clear success and error messages.
-- Custom 404 and 500 error pages.
-- Login-required protection for core features.
-- Role-based access control.
-- Ownership protection for donation posts and requests.
-- CSRF protection on POST forms.
-- POST-only update and delete operations.
-- Database integrity using model constraints and validators.
-- Transaction handling for multi-step registration.
-- Optimized database queries using Django ORM.
-- Delete confirmation prompts.
-- Automated Django tests for validation, authentication, and access control.
+## Features
 
-## Core Features
+### Account Management
+- User registration and login
+- Role-based access for Donors and Organizations
+- User profile management
+- Secure logout
 
-### 1. Account Management
+### Dashboard
+- Role-aware dashboard
+- Total Donations
+- Total Requests
+- Possible Matches
+- Category statistics
+- Latest Possible Matches
 
-- User registration.
-- User login and logout.
-- Donor and Organization roles.
-- User profile management.
-- Password security through Django authentication.
+### Donation and Request Management
+- Create donation posts and requests
+- View and manage personal posts
+- Edit existing posts
+- Update post status
+- Delete posts
+- Form validation and error messages
+- Ownership-based access control
 
-### 2. Donation and Request Management
+### Explore
+- Browse donation posts and requests
+- Search available posts
+- Filter posts by category
+- View contact information
+- Identify possible matches based on categories
 
-- Donors can create and manage donation posts.
-- Organizations can create and manage donation requests.
-- Users can edit and delete only their own posts.
-- Quantity validation.
-- Donation and request status management.
+### Security and Error Handling
+- Login-required pages
+- Role and ownership verification
+- CSRF protection
+- Form validation
+- Custom 404 and 500 error pages
+- Secure production configuration
 
-### 3. Explore
+## Technology Stack
 
-- View available donations and requests.
-- Search for donation items and requests.
-- Filter posts by category.
-- View active donation and request posts.
+| Category | Technology |
+|---|---|
+| Backend | Python, Django |
+| Frontend | HTML, CSS, JavaScript, Django Templates |
+| Database | PostgreSQL through Supabase |
+| Deployment | Render |
+| Application Server | Gunicorn |
+| Static Files | WhiteNoise |
+| Version Control | Git and GitHub |
+| Code Editor | Visual Studio Code |
 
-### 4. Dashboard and Analytics
+## Application Pages
 
-- Unified dashboard for donors and organizations.
-- Donation and request statistics.
-- Possible donation matches based on categories.
-- Latest matching opportunities.
+| Page | URL |
+|---|---|
+| Login | `/login/` |
+| Register | `/register/` |
+| Dashboard | `/dashboard/` |
+| Explore | `/explore/` |
+| Create Post | `/posts/create/` |
+| My Posts | `/posts/mine/` |
+| Profile | `/profile/` |
 
-## Technologies Used
+## Local Installation and Setup
 
-- Python 3.15.2
-- Django 6.1.3
-- PostgreSQL (Supabase)
-- HTML
-- CSS
-- JavaScript
-- psycopg
-- python-dotenv
+### Requirements
 
-## Requirements
-
-- Python 3.15.2
+- Python
 - Git
-- Supabase PostgreSQL database
-- pip
-
-## Installation and Setup
+- PostgreSQL database or Supabase PostgreSQL connection
+- Visual Studio Code or another code editor
 
 ### 1. Clone the Repository
 
@@ -115,43 +117,46 @@ cd DonationMatch-Aldaya-NicoleSheen-G7
 python -m venv venv
 ```
 
-### 3. Activate the Virtual Environment
-
-For Windows PowerShell:
+Activate the virtual environment on Windows:
 
 ```powershell
-.\venv\Scripts\Activate
+.\venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+### 4. Configure Environment Variables
 
-Create a `.env` file in the project root directory and add the following variables using your own Supabase credentials:
+Create a `.env` file in the project root directory.
+
+Add the required environment variables using your own database credentials:
 
 ```env
 SECRET_KEY=your-secret-key
 DEBUG=True
+ALLOWED_HOSTS=127.0.0.1,localhost
+CSRF_TRUSTED_ORIGINS=
+
 DB_NAME=your-database-name
-DB_USER=your-database-user
+DB_USER=your-database-username
 DB_PASSWORD=your-database-password
 DB_HOST=your-database-host
 DB_PORT=5432
 ```
 
-**Note:** Use your actual Supabase PostgreSQL credentials. Never upload your `.env` file or expose your database password.
+**Important:** Do not commit your `.env` file or share actual database credentials and secret keys.
 
-### 6. Apply Database Migrations
+### 5. Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 7. Run the Development Server
+### 6. Run the Development Server
 
 ```bash
 python manage.py runserver
@@ -160,97 +165,145 @@ python manage.py runserver
 Open the application in your browser:
 
 ```text
-http://127.0.0.1:8000/
+http://127.0.0.1:8000/login/
 ```
 
 ## Automated Testing
 
-DonationMatch includes automated Django test cases for checking core features, validation, authentication, and access control.
+The project includes automated tests for important system features, including:
 
-### Run All Tests
+- Authentication and access control
+- User roles and permissions
+- Donation and request management
+- Ownership verification
+- Form validation
+- Explore functionality
 
-Execute the following command from the project root directory:
+To run the automated test suite:
 
 ```bash
 python manage.py test
 ```
 
-### Test Coverage
+**Latest recorded test result:** 12 tests passed.
 
-The automated tests cover:
+The recorded test result was obtained in the local development environment.
 
-- Valid registration input.
-- Invalid registration input.
-- Login functionality.
-- Login-required access.
-- Donation and request functionality.
-- Form validation.
-- Access control.
-- Protection against accessing another user's records.
+## Live Test Accounts
 
-A successful test run should display:
+The following accounts are provided for testing the deployed application.
 
-```text
-Ran 11 tests
-OK
+| Role | Username | Password |
+|---|---|---|
+| Donor | `bheaabella` | `5Zi7c!qQ4CfikJV` |
+| Organization | `leochristian` | `A@yKsSydpq9X!A4` |
+
+**Note:** These are test-only accounts intended for project evaluation. Do not use personal accounts or personal passwords as public test credentials.
+
+## Deployment
+
+DonationMatch is deployed using **Render** and uses **Supabase PostgreSQL** as its database.
+
+### Production Configuration
+
+The deployed application uses the following configuration:
+
+- `DEBUG=False`
+- Production `SECRET_KEY` configured through Render environment variables
+- PostgreSQL database hosted on Supabase
+- Gunicorn as the application server
+- WhiteNoise for static file serving
+- Environment variables for database credentials and production settings
+- HTTPS through the Render deployment domain
+
+### Render Build Command
+
+```bash
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
 ```
 
-The number of tests may increase as additional test cases are added.
+### Render Start Command
 
-## Application Pages
+```bash
+gunicorn donationmatch.wsgi:application
+```
 
-| Page | URL |
-|---|---|
+### Required Environment Variables
 
-| Login | http://127.0.0.1:8000/login/ |
-| Register | http://127.0.0.1:8000/register/ |
-| Dashboard | http://127.0.0.1:8000/dashboard/ |
-| Explore | http://127.0.0.1:8000/explore/ |
-| Create Post | http://127.0.0.1:8000/posts/create/ |
-| My Posts | http://127.0.0.1:8000/posts/mine/ |
-| Profile | http://127.0.0.1:8000/profile/ |
+Configure the following environment variables in the Render service settings:
+
+```text
+SECRET_KEY
+DEBUG
+ALLOWED_HOSTS
+CSRF_TRUSTED_ORIGINS
+DB_NAME
+DB_USER
+DB_PASSWORD
+DB_HOST
+DB_PORT
+```
+
+Do not put actual secret values in this README or in the GitHub repository.
+
+### Deployment Steps
+
+1. Push the approved production code to the `main` branch.
+2. Connect the GitHub repository to Render.
+3. Select the `main` branch for deployment.
+4. Configure the required environment variables in Render.
+5. Set the build command and start command.
+6. Deploy the application.
+7. Verify the deployment and test the application through its public HTTPS URL.
 
 ## Database
 
-DonationMatch uses PostgreSQL through Supabase for database storage.
+DonationMatch uses PostgreSQL through Supabase.
 
-Database credentials are configured through environment variables in the `.env` file.
+The database stores information related to:
 
-The application uses Django ORM for database operations and model relationships to maintain data integrity.
+- User accounts
+- Organizations
+- Categories
+- Donations
+- Requests
 
-## Security and Data Integrity
+Django migrations are used to manage database structure changes.
 
-- Environment variables are stored in `.env`.
-- `.env` is excluded from Git using `.gitignore`.
-- Django password hashing is used for user passwords.
-- CSRF protection is enabled on POST forms.
-- Login is required for protected core features.
-- Role-based access checks are performed in the views.
-- Users are restricted to managing their own donation posts and requests.
-- Update and delete operations use POST requests.
-- Server-side validation is applied to core forms.
-- Model constraints and validators help prevent invalid records.
-- Transaction handling protects multi-step registration.
-- Custom 404 and 500 error pages handle unexpected requests and server errors.
-- Django ORM is used for database operations.
+## Security
 
-## GitHub Repository
+The application implements security measures such as:
 
-**Repository:** [DonationMatch – Aldaya Nicole Sheen](https://github.com/nicolealdaya/DonationMatch-Aldaya-NicoleSheen-G7)
+- Environment-based configuration
+- Password handling through Django authentication
+- CSRF protection
+- Login-required views
+- Role-based access restrictions
+- Ownership verification for user-managed posts
+- Production settings with `DEBUG=False`
+- HTTPS deployment
 
-The project uses the following branching workflow:
+Sensitive information such as database passwords and secret keys must remain in environment variables and must not be committed to the repository.
 
-- `main` – Stable code.
-- `develop` – Integration branch.
-- Work branches – Used for feature development, bug fixes, hardening, and testing.
+## Project Development
 
-Changes are integrated through Pull Requests.
+The project was developed incrementally through the following development stages:
 
-## Project Information
+- **PD1 – Account Feature:** User registration, login, and account management.
+- **PD2 – Core Feature (Vertical Slice):** Donation and request management, database integration, and role-aware functionality.
+- **PD3 – Hardening:** Validation, security, access control, error handling, and automated testing.
+- **PD4 – Deployment and Documentation:** Public deployment, production configuration, testing, and final Software Requirements Specification (SRS).
 
-**Project Name:** DonationMatch  
-**Developed by:** Nicole Sheen P. Aldaya  
-**Course:** BS Information Technology  
-**Year Level:** Third Year  
-**School:** Cebu Institute of Technology – University  
-**Subject:** Information Management 2
+## Documentation
+
+The final Software Requirements Specification is available in the `docs` folder:
+
+```text
+docs/DonationMatch-Aldaya-NicoleSheen-G7-SRS.pdf
+```
+
+## Repository
+
+GitHub: https://github.com/nicolealdaya/DonationMatch-Aldaya-NicoleSheen-G7
+
+**DonationMatch — Give What You Have. Match What They Need.**
