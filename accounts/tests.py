@@ -250,3 +250,27 @@ class DonationMatchHardeningTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 405)
+
+    def test_explore_keeps_selected_category_after_search(self):
+        self.client.force_login(self.donor)
+
+        response = self.client.get(
+            reverse("explore"),
+            {
+                "search": "School",
+                "category": str(self.category.pk),
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.context["selected_category"],
+            str(self.category.pk),
+        )
+        self.assertEqual(response.context["donations"].count(), 1)
+        self.assertEqual(response.context["requests"].count(), 0)
+
+        self.assertRegex(
+            response.content.decode(),
+            rf'<option\s+value="{self.category.pk}"\s+selected',
+        )

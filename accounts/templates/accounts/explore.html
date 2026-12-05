@@ -310,14 +310,25 @@
         <h2>Find Posts</h2>
 
         <form method="GET" class="filter-form">
-            <input type="text" name="search" placeholder="Search item name or description..."
-                value="{{ search_query }}">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search item name or description..."
+                value="{{ search_query }}"
+            >
 
             <select name="category">
-                <option value="">All Categories</option>
+                <option value="" {% if not selected_category %}selected{% endif %}>
+                    All Categories
+                </option>
 
                 {% for category in categories %}
-                <option value="{{ category.id }}">{{ category.name }}</option>
+                    <option
+                        value="{{ category.id }}"
+                        {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
+                    >
+                        {{ category.name }}
+                    </option>
                 {% endfor %}
             </select>
 
@@ -336,88 +347,93 @@
         </div>
 
         {% if donations %}
-        <div class="posts-grid">
+            <div class="posts-grid">
+                {% for donation in donations %}
+                    <article class="post-card">
 
-            {% for donation in donations %}
-            <article class="post-card">
-
-                <div class="post-card-top">
-                    <span class="post-type">Donation</span>
-                    <span class="post-category">
-                        {{ donation.category.name }}
-                    </span>
-                </div>
-
-                <h3>{{ donation.item_name }}</h3>
-                <p class="post-description">{{ donation.description }}</p>
-
-                <div class="post-details">
-                    <div>
-                        <strong>Quantity:</strong>
-                        {{ donation.quantity }}
-                    </div>
-
-                    <div>
-                        <strong>Donor:</strong>
-                        {{ donation.user.full_name }}
-                    </div>
-
-                    <div>
-                        <strong>Date Posted:</strong>
-                        {{ donation.date_posted|date:"M d, Y" }}
-                    </div>
-                </div>
-
-                {% if request.user.role == "organization" and donation.user_id != request.user.id %}
-                <button type="button" class="contact-button"
-                    onclick="document.getElementById('donor-contact-{{ donation.id }}').showModal()">
-                    Contact Donor
-                </button>
-
-                <dialog id="donor-contact-{{ donation.id }}" class="contact-dialog">
-                    <h2>Contact Donor</h2>
-                    <p>You can contact this donor using the registered details below.</p>
-
-                    <div class="contact-info">
-                        <div>
-                            <strong>Name:</strong>
-                            {{ donation.user.full_name }}
+                        <div class="post-card-top">
+                            <span class="post-type">Donation</span>
+                            <span class="post-category">
+                                {{ donation.category.name }}
+                            </span>
                         </div>
 
-                        <div>
-                            <strong>Email:</strong>
-                            {% if donation.user.email %}
-                            <a href="mailto:{{ donation.user.email }}">{{ donation.user.email }}</a>
-                            {% else %}
-                            Not provided
-                            {% endif %}
+                        <h3>{{ donation.item_name }}</h3>
+                        <p class="post-description">{{ donation.description }}</p>
+
+                        <div class="post-details">
+                            <div>
+                                <strong>Quantity:</strong>
+                                {{ donation.quantity }}
+                            </div>
+
+                            <div>
+                                <strong>Donor:</strong>
+                                {{ donation.user.full_name }}
+                            </div>
+
+                            <div>
+                                <strong>Date Posted:</strong>
+                                {{ donation.date_posted|date:"M d, Y" }}
+                            </div>
                         </div>
 
-                        <div>
-                            <strong>Contact Number:</strong>
-                            {% if donation.user.contact_number %}
-                            {{ donation.user.contact_number }}
-                            {% else %}
-                            Not provided
-                            {% endif %}
-                        </div>
-                    </div>
+                        {% if request.user.role == "organization" and donation.user_id != request.user.id %}
+                            <button
+                                type="button"
+                                class="contact-button"
+                                onclick="document.getElementById('donor-contact-{{ donation.id }}').showModal()"
+                            >
+                                Contact Donor
+                            </button>
 
-                    <button type="button" class="close-modal" onclick="this.closest('dialog').close()">
-                        Close
-                    </button>
-                </dialog>
-                {% endif %}
+                            <dialog id="donor-contact-{{ donation.id }}" class="contact-dialog">
+                                <h2>Contact Donor</h2>
+                                <p>You can contact this donor using the registered details below.</p>
 
-            </article>
-            {% endfor %}
+                                <div class="contact-info">
+                                    <div>
+                                        <strong>Name:</strong>
+                                        {{ donation.user.full_name }}
+                                    </div>
 
-        </div>
+                                    <div>
+                                        <strong>Email:</strong>
+                                        {% if donation.user.email %}
+                                            <a href="mailto:{{ donation.user.email }}">{{ donation.user.email }}</a>
+                                        {% else %}
+                                            Not provided
+                                        {% endif %}
+                                    </div>
+
+                                    <div>
+                                        <strong>Contact Number:</strong>
+                                        {% if donation.user.contact_number %}
+                                            {{ donation.user.contact_number }}
+                                        {% else %}
+                                            Not provided
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="close-modal"
+                                    onclick="this.closest('dialog').close()"
+                                >
+                                    Close
+                                </button>
+                            </dialog>
+                        {% endif %}
+
+                    </article>
+                {% endfor %}
+            </div>
         {% else %}
-        <div class="empty-state">
-            <h3>No Donations Found</h3>
-            <p>There are currently no active donation posts matching your search.</p>
-        </div>
+            <div class="empty-state">
+                <h3>No Donations Found</h3>
+                <p>There are currently no active donation posts matching your search.</p>
+            </div>
         {% endif %}
     </section>
 
@@ -428,88 +444,93 @@
         </div>
 
         {% if requests %}
-        <div class="posts-grid">
+            <div class="posts-grid">
+                {% for post in requests %}
+                    <article class="post-card">
 
-            {% for post in requests %}
-            <article class="post-card">
-
-                <div class="post-card-top">
-                    <span class="post-type">Request</span>
-                    <span class="post-category">
-                        {{ post.category.name }}
-                    </span>
-                </div>
-
-                <h3>{{ post.item_name }}</h3>
-                <p class="post-description">{{ post.description }}</p>
-
-                <div class="post-details">
-                    <div>
-                        <strong>Quantity Needed:</strong>
-                        {{ post.quantity }}
-                    </div>
-
-                    <div>
-                        <strong>Organization:</strong>
-                        {{ post.organization.organization_name }}
-                    </div>
-
-                    <div>
-                        <strong>Date Posted:</strong>
-                        {{ post.date_posted|date:"M d, Y" }}
-                    </div>
-                </div>
-
-                {% if request.user.role == "donor" and post.organization.user_id != request.user.id %}
-                <button type="button" class="contact-button"
-                    onclick="document.getElementById('organization-contact-{{ post.id }}').showModal()">
-                    Contact Organization
-                </button>
-
-                <dialog id="organization-contact-{{ post.id }}" class="contact-dialog">
-                    <h2>Contact Organization</h2>
-                    <p>You can contact this organization using the registered details below.</p>
-
-                    <div class="contact-info">
-                        <div>
-                            <strong>Name:</strong>
-                            {{ post.organization.user.full_name }}
+                        <div class="post-card-top">
+                            <span class="post-type">Request</span>
+                            <span class="post-category">
+                                {{ post.category.name }}
+                            </span>
                         </div>
 
-                        <div>
-                            <strong>Email:</strong>
-                            {% if post.organization.user.email %}
-                            <a href="mailto:{{ post.organization.user.email }}">{{ post.organization.user.email }}</a>
-                            {% else %}
-                            Not provided
-                            {% endif %}
+                        <h3>{{ post.item_name }}</h3>
+                        <p class="post-description">{{ post.description }}</p>
+
+                        <div class="post-details">
+                            <div>
+                                <strong>Quantity Needed:</strong>
+                                {{ post.quantity }}
+                            </div>
+
+                            <div>
+                                <strong>Organization:</strong>
+                                {{ post.organization.organization_name }}
+                            </div>
+
+                            <div>
+                                <strong>Date Posted:</strong>
+                                {{ post.date_posted|date:"M d, Y" }}
+                            </div>
                         </div>
 
-                        <div>
-                            <strong>Contact Number:</strong>
-                            {% if post.organization.user.contact_number %}
-                            {{ post.organization.user.contact_number }}
-                            {% else %}
-                            Not provided
-                            {% endif %}
-                        </div>
-                    </div>
+                        {% if request.user.role == "donor" and post.organization.user_id != request.user.id %}
+                            <button
+                                type="button"
+                                class="contact-button"
+                                onclick="document.getElementById('organization-contact-{{ post.id }}').showModal()"
+                            >
+                                Contact Organization
+                            </button>
 
-                    <button type="button" class="close-modal" onclick="this.closest('dialog').close()">
-                        Close
-                    </button>
-                </dialog>
-                {% endif %}
+                            <dialog id="organization-contact-{{ post.id }}" class="contact-dialog">
+                                <h2>Contact Organization</h2>
+                                <p>You can contact this organization using the registered details below.</p>
 
-            </article>
-            {% endfor %}
+                                <div class="contact-info">
+                                    <div>
+                                        <strong>Name:</strong>
+                                        {{ post.organization.user.full_name }}
+                                    </div>
 
-        </div>
+                                    <div>
+                                        <strong>Email:</strong>
+                                        {% if post.organization.user.email %}
+                                            <a href="mailto:{{ post.organization.user.email }}">{{ post.organization.user.email }}</a>
+                                        {% else %}
+                                            Not provided
+                                        {% endif %}
+                                    </div>
+
+                                    <div>
+                                        <strong>Contact Number:</strong>
+                                        {% if post.organization.user.contact_number %}
+                                            {{ post.organization.user.contact_number }}
+                                        {% else %}
+                                            Not provided
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="close-modal"
+                                    onclick="this.closest('dialog').close()"
+                                >
+                                    Close
+                                </button>
+                            </dialog>
+                        {% endif %}
+
+                    </article>
+                {% endfor %}
+            </div>
         {% else %}
-        <div class="empty-state">
-            <h3>No Requests Found</h3>
-            <p>There are currently no active organization requests matching your search.</p>
-        </div>
+            <div class="empty-state">
+                <h3>No Requests Found</h3>
+                <p>There are currently no active organization requests matching your search.</p>
+            </div>
         {% endif %}
     </section>
 
